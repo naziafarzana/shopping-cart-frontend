@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import React, { useEffect, useState } from "react";
 import { useCart } from "#/context/CartContext";
 import type { Product } from '#/types/products'
+import { API_BASE_URL } from '#/lib/api'
 
 
 
@@ -50,7 +51,7 @@ const { addToCart } = useCart()
         // const response = await fetch("https://fakestoreapi.com/products");
 
         const response = await fetch(
-  "http://localhost:5000/products"
+  `${API_BASE_URL}/products`
 );
 
         const json = await response.json();

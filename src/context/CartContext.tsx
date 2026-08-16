@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import React, { createContext, useContext, useState, useEffect } from 'react'
+import { API_BASE_URL } from '#/lib/api'
 
 
 
@@ -49,7 +50,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
   const fetchCart = async () => {
     try {
-      const response = await fetch("http://localhost:5000/cart")
+      const response = await fetch(`${API_BASE_URL}/cart`)
 
       if (!response.ok) {
         throw new Error("Failed to fetch cart")
@@ -103,7 +104,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // }
 const addToCart = async (productId: number, quantity: number) => {
   const response = await fetch(
-    "http://localhost:5000/cart/items",
+    `${API_BASE_URL}/cart/items`,
     {
       method: "POST",
       headers: {
@@ -150,7 +151,7 @@ const addToCart = async (productId: number, quantity: number) => {
   if (!item) return
 
   const response = await fetch(
-    `http://localhost:5000/cart/items/${item.id}`,
+    `${API_BASE_URL}/cart/items/${item.id}`,
     {
       method: "PATCH",
       headers: {
@@ -195,7 +196,7 @@ const addToCart = async (productId: number, quantity: number) => {
   const newQuantity = Math.max(1, item.quantity - 1)
 
   const response = await fetch(
-    `http://localhost:5000/cart/items/${item.id}`,
+    `${API_BASE_URL}/cart/items/${item.id}`,
     {
       method: "PATCH",
       headers: {
@@ -233,7 +234,7 @@ const deleteItem = async (productId: number) => {
   if (!item) return
 
   const response = await fetch(
-    `http://localhost:5000/cart/items/${item.id}`,
+    `${API_BASE_URL}/cart/items/${item.id}`,
     {
       method: "DELETE",
     }
@@ -254,7 +255,7 @@ const deleteItem = async (productId: number) => {
   // }
 const checkout = async () => {
   const response = await fetch(
-    "http://localhost:5000/cart/checkout",
+    `${API_BASE_URL}/cart/checkout`,
     {
       method: "POST",
     }
