@@ -9,7 +9,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 
 export default defineConfig({
-  base: '/',
   resolve: { tsconfigPaths: true },
   plugins: [
     devtools(),
